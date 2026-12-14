@@ -34,7 +34,7 @@ struct LiveServerTests {
         defer { robot.stop() }
         try await until("a status") { robot.status != nil }
 
-        robot.send(.mode(.teleop))
+        robot.request(.teleop)
         try await until("teleop") { robot.status?.phase == .running && robot.status?.mode == .teleop }
         robot.send(.stand)
         try await until("standing") { robot.status?.robot?.standing == true }
@@ -49,7 +49,7 @@ struct LiveServerTests {
             if camera.image !== last { frames += 1; last = camera.image }
             try await Task.sleep(for: .milliseconds(10))
         }
-        #expect(frames > 15, "only \(frames) frames in about 2 s")
+        #expect(frames > 40, "only \(frames) frames in about 2 s")
 
         robot.send(.talk(true))
         robot.audioSink()?(Data(count: 3200))
@@ -57,12 +57,23 @@ struct LiveServerTests {
         robot.send(.talk(false))
         try await until("silence") { robot.status?.talking == false }
 
-        robot.send(.mode(.hunt))
-        try await until("the hunt") { robot.status?.mode == .hunt && robot.status?.robot != nil }
-        camera.show(robot.cameraURL)
-        try await until("the hunt's picture") { camera.image != nil }
+        // A stop leaves the mode and the picture alone.
+        robot.send(.runstop(engage: true))
+        try await until("the stop") { robot.status?.runstop == .stopped }
+        #expect(robot.status?.mode == .teleop && robot.cameraURL != nil)
+        let stopped = camera.image
+        try await until("a picture while stopped") { camera.image != nil && camera.image !== stopped }
+        robot.send(.runstop(engage: false))
+        try await until("the resume") { robot.status?.runstop == .run }
         camera.show(nil)
-        robot.send(.mode(.idle))
+
+        // What the Drive screen does when the hunt button is pressed before
+        // it has finished closing.
+        robot.request(.hunt)
+        robot.leave(.teleop)
+        try await until("the hunt") { robot.status?.mode == .hunt && robot.status?.robot != nil }
+        #expect(robot.cameraURL == nil, "the hunt should not stream")
+        robot.request(.idle)
         try await until("idle") { robot.status?.phase == .idle }
     }
 }

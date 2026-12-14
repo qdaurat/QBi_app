@@ -15,7 +15,7 @@ struct TalkButton: View {
             .frame(minWidth: 140)
             .padding(.horizontal, 16)
             .padding(.vertical, 13)
-            .background(talking ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(.regularMaterial),
+            .background(talking ? AnyShapeStyle(Palette.active) : AnyShapeStyle(.regularMaterial),
                         in: .capsule)
             .foregroundStyle(talking ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
             .contentShape(.capsule)

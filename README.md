@@ -43,7 +43,7 @@ and set the app's address to `localhost`.
 ## Layout
 
     QBi/Robot        connection, discovery, camera stream, microphone
-    QBi/Views        home, drive, find & follow, settings
+    QBi/Views        home, drive, settings
     QBi/Components   render with live eyes, thumbsticks, buttons
     Config           Info.plist and sandbox entitlements
     QBiTests         unit tests, plus a live one (see LiveServerTests.swift)

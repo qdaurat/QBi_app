@@ -20,6 +20,8 @@ final class RobotConnection {
     private(set) var problem: String?
     private(set) var address: RobotAddress?
 
+    /// The last mode asked for here, which the robot may not have reached yet.
+    @ObservationIgnored private var requested: RobotMode?
     @ObservationIgnored private var socket: URLSessionWebSocketTask?
     @ObservationIgnored private var runner: Task<Void, Never>?
     @ObservationIgnored private var problemTimer: Task<Void, Never>?
@@ -124,6 +126,20 @@ final class RobotConnection {
     }
 
     // MARK: Commands
+
+    /// Switch modes. The robot stops the old one completely, and sits down,
+    /// before it starts the new one.
+    func request(_ mode: RobotMode) {
+        requested = mode
+        send(.mode(mode))
+    }
+
+    /// End `mode`, unless something else has been asked for since. A screen
+    /// disappears a moment after the user has left it, and by then the next
+    /// mode may already be on its way.
+    func leave(_ mode: RobotMode) {
+        if requested == mode { request(.idle) }
+    }
 
     func send(_ message: ClientMessage) {
         // A failed send means the link is gone, which receive() notices.

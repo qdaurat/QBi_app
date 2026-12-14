@@ -102,6 +102,9 @@ struct RobotRender: View {
 }
 
 enum Palette {
+    /// Something that is on. The body's brown in light and dark alike,
+    /// because the dark accent is too pale under white text.
+    static let active = Color(red: 0.62, green: 0.37, blue: 0.24)
     static let eye = Color(red: 0.84, green: 0.96, blue: 1.0)
     static let eyeGlow = Color(red: 0.45, green: 0.82, blue: 1.0)
     static let pupil = Color(red: 0.11, green: 0.18, blue: 0.30)

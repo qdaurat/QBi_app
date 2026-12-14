@@ -26,8 +26,8 @@ struct TeleopView: View {
         .modifier(KeyboardDriver(held: $keys, talking: $talkHeld, onTap: tapped))
         #endif
         .toolbar { ToolbarItem(placement: .primaryAction) { BatteryBadge(battery: robot.status?.battery).padding(.horizontal, 8) } }
-        .onAppear { robot.send(.mode(.teleop)) }
-        .onDisappear { robot.send(.mode(.idle)) }
+        .onAppear { robot.request(.teleop) }
+        .onDisappear { robot.leave(.teleop) }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { letGo() }
         }
@@ -51,11 +51,18 @@ struct TeleopView: View {
 
     private func tapped(_ key: String) {
         switch key {
-        case "t": robot.send(.stand)
+        case "t": if canStand { robot.send(.stand) }
         case "b": robot.send(.bark)
         // Space only ever stops. Giving power back takes a deliberate click.
         default: robot.send(.runstop(engage: true))
         }
+    }
+
+    /// Not while stopped: the robot would remember it, and stand up by
+    /// itself on Resume.
+    private var canStand: Bool {
+        robot.status?.mode == .teleop && robot.status?.phase == .running
+            && robot.status?.runstop != .stopped
     }
 
     // MARK: Layouts
@@ -128,6 +135,7 @@ struct TeleopView: View {
                    systemImage: standing ? "arrow.down.to.line" : "arrow.up.to.line") {
                 robot.send(.stand)
             }
+            .disabled(!canStand)
             Button("Bark", systemImage: "dog.fill") { robot.send(.bark) }
             Toggle("Pose", systemImage: "figure.cooldown", isOn: $sticks.pose)
                 .toggleStyle(.button)
@@ -142,7 +150,7 @@ struct TeleopView: View {
     /// disconnection. Starting a robot again should be somebody's decision.
     @ViewBuilder private var restart: some View {
         if let status = robot.status, status.phase == .idle {
-            Button("Start driving", systemImage: "play.fill") { robot.send(.mode(.teleop)) }
+            Button("Start driving", systemImage: "play.fill") { robot.request(.teleop) }
                 .buttonStyle(.borderedProminent)
                 .buttonBorderShape(.capsule)
                 .controlSize(.large)

@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum Screen: Hashable {
-    case teleop, hunt
+    case teleop
 }
 
 struct HomeView: View {
@@ -36,7 +36,6 @@ struct HomeView: View {
         .navigationDestination(for: Screen.self) { screen in
             switch screen {
             case .teleop: TeleopView()
-            case .hunt: HuntView()
             }
         }
     }
@@ -74,51 +73,79 @@ struct HomeView: View {
 
     private var buttons: some View {
         ViewThatFits(in: .horizontal) {
-            HStack(spacing: 14) { links(width: 320) }
-            VStack(spacing: 12) { links(width: nil) }
+            HStack(spacing: 14) {
+                huntButton(width: 300)
+                driveLink(width: 300)
+                StopButton()
+            }
+            VStack(spacing: 12) {
+                huntButton(width: nil)
+                driveLink(width: nil)
+                StopButton().padding(.top, 4)
+            }
         }
         .padding(.horizontal, 20)
         .disabled(robot.status == nil)
     }
 
-    @ViewBuilder private func links(width: CGFloat?) -> some View {
-        MenuLink(screen: .hunt, title: "Find & follow", symbol: "figure.walk.motion",
-                 detail: robot.status?.mode == .hunt ? "On the hunt now" : "Look for someone, follow, bark",
-                 width: width)
-        MenuLink(screen: .teleop, title: "Drive", symbol: "gamecontroller.fill",
-                 detail: "See, walk and talk as QBi", width: width)
+    /// Hunting, or about to be.
+    private var hunting: Bool {
+        robot.status?.mode == .hunt && robot.status?.phase != .stopping
+    }
+
+    private func huntButton(width: CGFloat?) -> some View {
+        Button { robot.request(hunting ? .idle : .hunt) } label: {
+            MenuCard(title: hunting ? "End the hunt" : "Find & follow",
+                     symbol: hunting ? "xmark" : "figure.walk.motion",
+                     detail: hunting ? "QBi stops and sits down" : "Look for someone, follow, bark",
+                     highlighted: hunting, width: width)
+        }
+        .buttonStyle(.plain)
+        // Stopped, it would load for ten seconds and then just lie there.
+        .disabled(!hunting && robot.status?.runstop == .stopped)
+    }
+
+    private func driveLink(width: CGFloat?) -> some View {
+        NavigationLink(value: Screen.teleop) {
+            MenuCard(title: "Drive", symbol: "gamecontroller.fill",
+                     detail: hunting ? "Ends the hunt first" : "See, walk and talk as QBi",
+                     opensScreen: true, width: width)
+        }
+        .buttonStyle(.plain)
     }
 }
 
-private struct MenuLink: View {
-    var screen: Screen
+private struct MenuCard: View {
     var title: String
     var symbol: String
     var detail: String
+    var highlighted = false
+    var opensScreen = false
     var width: CGFloat?
     @Environment(\.isEnabled) private var enabled
 
     var body: some View {
-        NavigationLink(value: screen) {
-            HStack(spacing: 14) {
-                Image(systemName: symbol)
-                    .font(.title2)
-                    .foregroundStyle(.tint)
-                    .frame(width: 34)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(.headline)
-                    Text(detail).font(.subheadline).foregroundStyle(.secondary)
-                }
-                Spacer(minLength: 0)
+        HStack(spacing: 14) {
+            Image(systemName: symbol)
+                .font(.title2)
+                .foregroundStyle(highlighted ? AnyShapeStyle(.white) : AnyShapeStyle(.tint))
+                .frame(width: 34)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.headline)
+                Text(detail).font(.subheadline).opacity(0.7)
+            }
+            Spacer(minLength: 0)
+            if opensScreen {
                 Image(systemName: "chevron.right").foregroundStyle(.tertiary)
             }
-            .padding(.horizontal, 18)
-            .padding(.vertical, 15)
-            .frame(width: width)
-            .background(.regularMaterial, in: .rect(cornerRadius: 20))
-            .contentShape(.rect(cornerRadius: 20))
-            .opacity(enabled ? 1 : 0.5)
         }
-        .buttonStyle(.plain)
+        .foregroundStyle(highlighted ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
+        .padding(.horizontal, 18)
+        .padding(.vertical, 15)
+        .frame(width: width)
+        .background(highlighted ? AnyShapeStyle(Palette.active.gradient) : AnyShapeStyle(.regularMaterial),
+                    in: .rect(cornerRadius: 20))
+        .contentShape(.rect(cornerRadius: 20))
+        .opacity(enabled ? 1 : 0.5)
     }
 }
