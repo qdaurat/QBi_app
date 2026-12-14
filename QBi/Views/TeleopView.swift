@@ -15,7 +15,7 @@ struct TeleopView: View {
                 if geometry.size.width > geometry.size.height {
                     wide
                 } else {
-                    tall
+                    tall(width: geometry.size.width)
                 }
             }
         }
@@ -67,19 +67,25 @@ struct TeleopView: View {
 
     // MARK: Layouts
 
-    private var tall: some View {
-        VStack(spacing: 14) {
+    /// Room the buttons between the two sticks need for their words.
+    private static let actionsWidth: CGFloat = 120
+
+    private func tall(width: CGFloat) -> some View {
+        let stick = min(132, max(92, (width - 2 * 16 - 2 * 8 - Self.actionsWidth) / 2))
+        return VStack(spacing: 14) {
             topLine
             CameraView()
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .overlay(alignment: .bottom) { restart.padding(.bottom, 20) }
             ProblemBanner()
-            HStack {
-                walkStick
-                Spacer(minLength: 8)
-                VStack(spacing: 10) { actions }
-                Spacer(minLength: 8)
-                turnStick
+            HStack(spacing: 8) {
+                walkStick(stick)
+                ViewThatFits(in: .horizontal) {
+                    VStack(spacing: 10) { actions }
+                    VStack(spacing: 10) { actions }.labelStyle(.iconOnly)
+                }
+                .frame(maxWidth: .infinity)
+                turnStick(stick)
             }
             TalkButton(held: $talkHeld)
         }
@@ -92,7 +98,7 @@ struct TeleopView: View {
             VStack(spacing: 16) {
                 topLine
                 Spacer()
-                walkStick
+                walkStick()
                 keyHelp
             }
             .frame(maxWidth: .infinity)
@@ -101,9 +107,12 @@ struct TeleopView: View {
             VStack(spacing: 14) {
                 ProblemBanner()
                 Spacer()
-                HStack(spacing: 10) { actions }
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 10) { actions }
+                    HStack(spacing: 10) { actions }.labelStyle(.iconOnly)
+                }
                 TalkButton(held: $talkHeld)
-                turnStick
+                turnStick()
             }
             .frame(maxWidth: .infinity)
         }
@@ -120,12 +129,12 @@ struct TeleopView: View {
         }
     }
 
-    private var walkStick: some View {
-        Joystick(value: $sticks.left, label: sticks.pose ? "Tilt" : "Walk")
+    private func walkStick(_ diameter: CGFloat = 132) -> some View {
+        Joystick(value: $sticks.left, label: sticks.pose ? "Tilt" : "Walk", diameter: diameter)
     }
 
-    private var turnStick: some View {
-        Joystick(value: $sticks.right, label: "Turn", horizontalOnly: true)
+    private func turnStick(_ diameter: CGFloat = 132) -> some View {
+        Joystick(value: $sticks.right, label: "Turn", horizontalOnly: true, diameter: diameter)
     }
 
     @ViewBuilder private var actions: some View {
@@ -141,6 +150,10 @@ struct TeleopView: View {
                 .toggleStyle(.button)
                 .help("Feet stay planted; the sticks tilt and turn the body")
         }
+        // One line, at its full width: where that does not fit, the layouts
+        // above fall back to the icons alone.
+        .lineLimit(1)
+        .fixedSize()
         .buttonStyle(.bordered)
         .buttonBorderShape(.capsule)
         .disabled(robot.status?.mode != .teleop || robot.status?.phase != .running)

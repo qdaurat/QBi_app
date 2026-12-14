@@ -12,6 +12,8 @@ struct BatteryBadge: View {
             Image(systemName: symbol)
                 .foregroundStyle(color)
         }
+        // A toolbar on iOS would drop the number.
+        .labelStyle(.titleAndIcon)
         .font(.headline)
         .accessibilityElement()
         .accessibilityLabel(battery.map { "Battery \($0.percent) percent" } ?? "Battery unknown")
@@ -101,6 +103,8 @@ struct DryRunTag: View {
     var body: some View {
         if robot.status?.hardware == false {
             Text("Dry run")
+                .lineLimit(1)
+                .fixedSize()
                 .font(.caption.weight(.semibold))
                 .padding(.horizontal, 9)
                 .padding(.vertical, 4)
@@ -119,6 +123,8 @@ private struct StopStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.headline)
+            .lineLimit(1)
+            .fixedSize()
             .foregroundStyle(.white)
             .frame(minWidth: 84)
             .padding(.horizontal, 16)

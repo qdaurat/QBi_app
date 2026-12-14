@@ -12,6 +12,8 @@ struct TalkButton: View {
         Label(talking ? "Talking…" : "Hold to talk", systemImage: talking ? "waveform" : "mic.fill")
             .font(.headline)
             .symbolEffect(.variableColor.iterative, isActive: talking)
+            .lineLimit(1)
+            .fixedSize()
             .frame(minWidth: 140)
             .padding(.horizontal, 16)
             .padding(.vertical, 13)
