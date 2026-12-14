@@ -5,24 +5,197 @@
 	};
 	objectVersion = 77;
 	objects = {
-		51B100000000000000000001 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QBi.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		51B100000000000000000002 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = QBiTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		51B100000000000000000003 = {isa = PBXFileSystemSynchronizedRootGroup; path = QBi; sourceTree = "<group>"; };
-		51B100000000000000000004 = {isa = PBXFileSystemSynchronizedRootGroup; path = QBiTests; sourceTree = "<group>"; };
-		51B100000000000000000005 = {isa = PBXFileSystemSynchronizedRootGroup; path = Config; sourceTree = "<group>"; };
-		51B100000000000000000006 = {isa = PBXGroup; children = (51B100000000000000000001, 51B100000000000000000002); name = Products; sourceTree = "<group>"; };
-		51B100000000000000000007 = {isa = PBXGroup; children = (51B100000000000000000003, 51B100000000000000000004, 51B100000000000000000005, 51B100000000000000000006); sourceTree = "<group>"; };
-		51B100000000000000000008 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		51B100000000000000000009 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		51B10000000000000000000A = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		51B10000000000000000000B = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		51B10000000000000000000C = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		51B10000000000000000000D = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		51B100000000000000000010 = {isa = PBXNativeTarget; buildConfigurationList = 51B10000000000000000000F; buildPhases = (51B100000000000000000008, 51B100000000000000000009, 51B10000000000000000000A); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (51B100000000000000000003); name = QBi; productName = QBi; productReference = 51B100000000000000000001; productType = "com.apple.product-type.application"; };
-		51B100000000000000000012 = {isa = PBXNativeTarget; buildConfigurationList = 51B100000000000000000011; buildPhases = (51B10000000000000000000B, 51B10000000000000000000C, 51B10000000000000000000D); buildRules = (); dependencies = (51B10000000000000000000E); fileSystemSynchronizedGroups = (51B100000000000000000004); name = QBiTests; productName = QBiTests; productReference = 51B100000000000000000002; productType = "com.apple.product-type.bundle.unit-test"; };
-		51B100000000000000000014 = {isa = PBXContainerItemProxy; containerPortal = 51B100000000000000000013; proxyType = 1; remoteGlobalIDString = 51B100000000000000000010; remoteInfo = QBi; };
-		51B10000000000000000000E = {isa = PBXTargetDependency; target = 51B100000000000000000010; targetProxy = 51B100000000000000000014; };
-		51B100000000000000000013 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2720; TargetAttributes = {51B100000000000000000012 = {TestTargetID = 51B100000000000000000010; }; }; }; buildConfigurationList = 51B100000000000000000015; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = 51B100000000000000000007; productRefGroup = 51B100000000000000000006; projectDirPath = ""; projectRoot = ""; targets = (51B100000000000000000010, 51B100000000000000000012); };
+
+/* Begin PBXContainerItemProxy section */
+		51B100000000000000000014 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 51B100000000000000000013 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 51B100000000000000000010;
+			remoteInfo = QBi;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		51B100000000000000000001 /* QBi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QBi.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		51B100000000000000000002 /* QBiTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = QBiTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		51B100000000000000000003 /* QBi */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = QBi;
+			sourceTree = "<group>";
+		};
+		51B100000000000000000004 /* QBiTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = QBiTests;
+			sourceTree = "<group>";
+		};
+		51B100000000000000000005 /* Config */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		51B100000000000000000009 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		51B10000000000000000000C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		51B100000000000000000006 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				51B100000000000000000001 /* QBi.app */,
+				51B100000000000000000002 /* QBiTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		51B100000000000000000007 = {
+			isa = PBXGroup;
+			children = (
+				51B100000000000000000003 /* QBi */,
+				51B100000000000000000004 /* QBiTests */,
+				51B100000000000000000005 /* Config */,
+				51B100000000000000000006 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		51B100000000000000000010 /* QBi */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 51B10000000000000000000F /* Build configuration list for PBXNativeTarget "QBi" */;
+			buildPhases = (
+				51B100000000000000000008 /* Sources */,
+				51B100000000000000000009 /* Frameworks */,
+				51B10000000000000000000A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				51B100000000000000000003 /* QBi */,
+			);
+			name = QBi;
+			productName = QBi;
+			productReference = 51B100000000000000000001 /* QBi.app */;
+			productType = "com.apple.product-type.application";
+		};
+		51B100000000000000000012 /* QBiTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 51B100000000000000000011 /* Build configuration list for PBXNativeTarget "QBiTests" */;
+			buildPhases = (
+				51B10000000000000000000B /* Sources */,
+				51B10000000000000000000C /* Frameworks */,
+				51B10000000000000000000D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				51B10000000000000000000E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				51B100000000000000000004 /* QBiTests */,
+			);
+			name = QBiTests;
+			productName = QBiTests;
+			productReference = 51B100000000000000000002 /* QBiTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		51B100000000000000000013 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					51B100000000000000000012 = {
+						TestTargetID = 51B100000000000000000010;
+					};
+				};
+			};
+			buildConfigurationList = 51B100000000000000000015 /* Build configuration list for PBXProject "QBi" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 51B100000000000000000007;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 51B100000000000000000006 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				51B100000000000000000010 /* QBi */,
+				51B100000000000000000012 /* QBiTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		51B10000000000000000000A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		51B10000000000000000000D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		51B100000000000000000008 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		51B10000000000000000000B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		51B10000000000000000000E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 51B100000000000000000010 /* QBi */;
+			targetProxy = 51B100000000000000000014 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
 		51B100000000000000000016 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -70,7 +243,6 @@
 			};
 			name = Release;
 		};
-		51B100000000000000000015 = {isa = XCConfigurationList; buildConfigurations = (51B100000000000000000016, 51B100000000000000000017); defaultConfigurationName = Release; };
 		51B100000000000000000018 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -89,8 +261,14 @@
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*]" = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				"LD_RUNPATH_SEARCH_PATHS[sdk=iphone*]" = "$(inherited) @executable_path/Frameworks";
-				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "$(inherited) @executable_path/../Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=iphone*]" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.qbi.app;
 				PRODUCT_NAME = QBi;
 			};
@@ -114,14 +292,19 @@
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*]" = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				"LD_RUNPATH_SEARCH_PATHS[sdk=iphone*]" = "$(inherited) @executable_path/Frameworks";
-				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "$(inherited) @executable_path/../Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=iphone*]" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.qbi.app;
 				PRODUCT_NAME = QBi;
 			};
 			name = Release;
 		};
-		51B10000000000000000000F = {isa = XCConfigurationList; buildConfigurations = (51B100000000000000000018, 51B100000000000000000019); defaultConfigurationName = Release; };
 		51B10000000000000000001A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -146,7 +329,37 @@
 			};
 			name = Release;
 		};
-		51B100000000000000000011 = {isa = XCConfigurationList; buildConfigurations = (51B10000000000000000001A, 51B10000000000000000001B); defaultConfigurationName = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		51B10000000000000000000F /* Build configuration list for PBXNativeTarget "QBi" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				51B100000000000000000018 /* Debug */,
+				51B100000000000000000019 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		51B100000000000000000011 /* Build configuration list for PBXNativeTarget "QBiTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				51B10000000000000000001A /* Debug */,
+				51B10000000000000000001B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		51B100000000000000000015 /* Build configuration list for PBXProject "QBi" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				51B100000000000000000016 /* Debug */,
+				51B100000000000000000017 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
 	};
-	rootObject = 51B100000000000000000013;
+	rootObject = 51B100000000000000000013 /* Project object */;
 }
