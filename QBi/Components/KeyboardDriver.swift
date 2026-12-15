@@ -47,7 +47,7 @@ import AppKit
 struct KeyboardDriver: ViewModifier {
     @Binding var held: HeldKeys
     @Binding var talking: Bool
-    /// "t", "b" or " ", once per press.
+    /// "t", "b", a digit or " ", once per press.
     var onTap: (String) -> Void
     @State private var monitor: Any?
 
@@ -91,7 +91,7 @@ struct KeyboardDriver: ViewModifier {
         case "v":
             talking = down
             return true
-        case "t", "b", " ":
+        case "t", "b", " ", "1", "2", "3", "4", "5", "6", "7", "8", "9":
             if down, !event.isARepeat { onTap(character) }
             return true
         default:

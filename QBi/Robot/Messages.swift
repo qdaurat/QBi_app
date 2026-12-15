@@ -43,6 +43,11 @@ struct RobotStatus: Decodable, Equatable {
     var talking: Bool
     /// Why a script ended by itself. Empty when nothing went wrong.
     var notice: String
+    /// Older servers do not say, and could only bark.
+    private var sounds: [String]?
+
+    /// What the sound buttons can play, in the order to show them.
+    var soundNames: [String] { sounds ?? ["bark"] }
 }
 
 enum ServerMessage: Equatable {
@@ -84,7 +89,7 @@ enum ClientMessage {
     case mode(RobotMode)
     case drive(Sticks)
     case stand
-    case bark
+    case sound(String)
     case talk(Bool)
     case runstop(engage: Bool)
 
@@ -99,8 +104,8 @@ enum ClientMessage {
                       "right_x": sticks.right.x, "pose": sticks.pose]
         case .stand:
             object = ["type": "button", "name": "stand"]
-        case .bark:
-            object = ["type": "button", "name": "bark"]
+        case .sound(let name):
+            object = ["type": "sound", "name": name]
         case .talk(let on):
             object = ["type": "talk", "on": on]
         case .runstop(let engage):

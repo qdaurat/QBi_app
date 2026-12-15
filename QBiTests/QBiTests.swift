@@ -20,6 +20,7 @@ struct MessageTests {
         }
         #expect(status.mode == .teleop && status.battery?.percent == 79)
         #expect(StatusText.summary(status) == "Standing")
+        #expect(status.soundNames == ["bark"], "an older server can only bark")
     }
 
     @Test func missingBatteryAndRobotAreFine() throws {
@@ -30,6 +31,17 @@ struct MessageTests {
             Issue.record("not a status"); return
         }
         #expect(status.battery == nil && status.robot == nil)
+    }
+
+    @Test func readsTheSoundList() throws {
+        let text = Self.example.replacingOccurrences(
+            of: #""notice": """#, with: #""notice": "", "sounds": ["bark", "quack"]"#)
+        guard case .status(let status)? = try ServerMessage.decode(text) else {
+            Issue.record("not a status"); return
+        }
+        #expect(status.soundNames == ["bark", "quack"])
+        #expect(ClientMessage.sound("quack").json == #"{"name":"quack","type":"sound"}"#)
+        #expect(SoundButtons.sound("whistle") == ("Whistle", "speaker.wave.2.fill"))
     }
 
     @Test func unknownMessageTypesAreIgnored() throws {

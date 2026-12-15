@@ -13,7 +13,7 @@ struct TeleopView: View {
             Backdrop()
             GeometryReader { geometry in
                 if geometry.size.width > geometry.size.height {
-                    wide
+                    wide(height: geometry.size.height)
                 } else {
                     tall(width: geometry.size.width)
                 }
@@ -52,7 +52,10 @@ struct TeleopView: View {
     private func tapped(_ key: String) {
         switch key {
         case "t": if canStand { robot.send(.stand) }
-        case "b": robot.send(.bark)
+        case "b": robot.send(.sound("bark"))
+        case "1"..."9":
+            let names = robot.status?.soundNames ?? []
+            if let index = Int(key), index <= names.count { robot.send(.sound(names[index - 1])) }
         // Space only ever stops. Giving power back takes a deliberate click.
         default: robot.send(.runstop(engage: true))
         }
@@ -78,11 +81,12 @@ struct TeleopView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .overlay(alignment: .bottom) { restart.padding(.bottom, 20) }
             ProblemBanner()
+            SoundButtons()
             HStack(spacing: 8) {
                 walkStick(stick)
                 ViewThatFits(in: .horizontal) {
-                    VStack(spacing: 10) { actions }
-                    VStack(spacing: 10) { actions }.labelStyle(.iconOnly)
+                    standButton
+                    standButton.labelStyle(.iconOnly)
                 }
                 .frame(maxWidth: .infinity)
                 turnStick(stick)
@@ -93,7 +97,7 @@ struct TeleopView: View {
         .padding(.bottom, 8)
     }
 
-    private var wide: some View {
+    private func wide(height: CGFloat) -> some View {
         HStack(spacing: 20) {
             VStack(spacing: 16) {
                 topLine
@@ -107,10 +111,8 @@ struct TeleopView: View {
             VStack(spacing: 14) {
                 ProblemBanner()
                 Spacer()
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 10) { actions }
-                    HStack(spacing: 10) { actions }.labelStyle(.iconOnly)
-                }
+                standButton
+                SoundButtons(twoRows: height > 500)
                 TalkButton(held: $talkHeld)
                 turnStick()
             }
@@ -130,33 +132,26 @@ struct TeleopView: View {
     }
 
     private func walkStick(_ diameter: CGFloat = 132) -> some View {
-        Joystick(value: $sticks.left, label: sticks.pose ? "Tilt" : "Walk", diameter: diameter)
+        Joystick(value: $sticks.left, label: "Walk", diameter: diameter)
     }
 
     private func turnStick(_ diameter: CGFloat = 132) -> some View {
         Joystick(value: $sticks.right, label: "Turn", horizontalOnly: true, diameter: diameter)
     }
 
-    @ViewBuilder private var actions: some View {
+    private var standButton: some View {
         let standing = robot.status?.robot?.standing == true
-        Group {
-            Button(standing ? "Sit" : "Stand",
-                   systemImage: standing ? "arrow.down.to.line" : "arrow.up.to.line") {
-                robot.send(.stand)
-            }
-            .disabled(!canStand)
-            Button("Bark", systemImage: "dog.fill") { robot.send(.bark) }
-            Toggle("Pose", systemImage: "figure.cooldown", isOn: $sticks.pose)
-                .toggleStyle(.button)
-                .help("Feet stay planted; the sticks tilt and turn the body")
+        return Button(standing ? "Sit" : "Stand",
+                      systemImage: standing ? "arrow.down.to.line" : "arrow.up.to.line") {
+            robot.send(.stand)
         }
         // One line, at its full width: where that does not fit, the layouts
-        // above fall back to the icons alone.
+        // above fall back to the icon alone.
         .lineLimit(1)
         .fixedSize()
         .buttonStyle(.bordered)
         .buttonBorderShape(.capsule)
-        .disabled(robot.status?.mode != .teleop || robot.status?.phase != .running)
+        .disabled(!canStand)
     }
 
     /// The script can end without us: a fault, another device, a long
@@ -172,7 +167,7 @@ struct TeleopView: View {
 
     @ViewBuilder private var keyHelp: some View {
         #if os(macOS)
-        Text("W S walk · A D sidestep · Z C turn\nT stand · B bark · V talk · Space stop")
+        Text("W S walk · A D sidestep · Z C turn\nT stand · 1–4 sounds · V talk · Space stop")
             .font(.caption)
             .multilineTextAlignment(.center)
             .foregroundStyle(.secondary)
