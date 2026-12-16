@@ -4,9 +4,9 @@ Mac and iPhone app for the QBi robot: see its battery, send it looking for
 people, or drive it while watching through its camera and talking through its
 speaker. SwiftUI, one target for both, no dependencies.
 
-The robot's side is `qbi_app_server` in
+The robot's side is `qbi.app.server` (the `qbi_app` command) in
 [QBi_Core](https://github.com/qdaurat/QBi_Core). The messages between them are
-in its `qbi_app_server/PROTOCOL.md`; change both sides together.
+in its `qbi/app/PROTOCOL.md`; change both sides together.
 
 ## Run it
 
@@ -25,7 +25,7 @@ In QBi_Core, once:
 
 then
 
-    .venv/bin/python -m qbi_app_server.qbi_app_server --sim
+    .venv/bin/python -m qbi.app.server --sim
 
 and set the app's address to `localhost`.
 

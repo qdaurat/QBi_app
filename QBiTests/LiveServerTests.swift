@@ -3,7 +3,7 @@ import Testing
 @testable import QBi
 
 /// Against a running server. In QBi_Core:
-///     python3 -m qbi_app_server.qbi_app_server --sim
+///     python3 -m qbi.app.server --sim
 /// then here:
 ///     TEST_RUNNER_QBI_SERVER=localhost xcodebuild test -scheme QBi -destination 'platform=macOS'
 /// Skipped without QBI_SERVER. It starts modes, so never point it at a robot

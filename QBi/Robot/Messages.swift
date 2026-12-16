@@ -1,5 +1,5 @@
-// The messages of qbi_app_server. The contract is PROTOCOL.md in QBi_Core
-// (qbi_app_server/PROTOCOL.md): change both sides together.
+// The messages of qbi.app.server. The contract is PROTOCOL.md in QBi_Core
+// (qbi/app/PROTOCOL.md): change both sides together.
 
 import Foundation
 
